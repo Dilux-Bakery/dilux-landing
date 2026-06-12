@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dilux Bakery — Namangandagi oilaviy nonvoyxona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#120C08;
+  --caramel:#E8973A;
+  --honey:#F6C45E;
+  --ember:#C44E2C;
+  --cream:#FFF4E4;
+  --muted:#C9AE92;
+  --glass:rgba(255,232,200,.06);
+  --glass-line:rgba(255,220,180,.16);
+  --r-lg:28px;--r-md:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--cream);font-family:'Manrope',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+::selection{background:var(--caramel);color:var(--bg-deep)}
+
+/* ===== PRELOADER ===== */
+#loader{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--bg-deep);transition:opacity .9s var(--ease),visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Prata',serif;font-size:clamp(2rem,8vw,3.4rem);
+  background:linear-gradient(115deg,var(--cream),var(--honey),var(--caramel));
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:lin 1.1s var(--ease) both}
+@keyframes lin{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.loader-bar{width:min(220px,56vw);height:3px;border-radius:99px;margin-top:26px;overflow:hidden;background:rgba(255,232,200,.1)}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--honey),var(--ember));animation:lf 1.7s var(--ease) .2s forwards}
+@keyframes lf{to{width:100%}}
+.loader-sub{margin-top:16px;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);animation:lin 1.1s var(--ease) .4s both}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--honey),var(--caramel),var(--ember));box-shadow:0 0 12px rgba(246,196,94,.6)}
+
+/* ===== 3D SAHNA ===== */
+#scene{position:fixed;inset:0;z-index:0;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(10,6,3,.75) 100%)}
+
+/* ===== NAVBAR ===== */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;
+  width:min(1060px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;border-radius:999px;background:rgba(22,14,9,.5);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border:1px solid var(--glass-line);box-shadow:0 10px 40px rgba(0,0,0,.4);
+  transition:transform .5s var(--ease),opacity .5s}
+nav.hidden{transform:translate(-50%,-130%);opacity:0}
+.logo{font-family:'Prata',serif;font-size:1.15rem;color:var(--honey);text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--honey),var(--ember));box-shadow:0 0 14px var(--caramel)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:999px;transition:all .35s var(--ease)}
+.nav-links a:hover{color:var(--cream);background:var(--glass)}
+.nav-cta{background:linear-gradient(135deg,var(--honey),var(--caramel));color:#2A1708!important;font-weight:800!important;box-shadow:0 4px 18px rgba(232,151,58,.4)}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ===== KONTENT QATLAMI ===== */
+main{position:relative;z-index:2}
+
+/* HERO — 3D sahna ustida */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  text-align:center;padding:0 22px 9svh;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);
+  padding:9px 18px;border-radius:999px;border:1px solid var(--glass-line);
+  background:rgba(22,14,9,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:22px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--honey);box-shadow:0 0 10px var(--honey);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero p.lead{max-width:540px;margin:0 auto 30px;color:var(--muted);font-size:clamp(.98rem,2.4vw,1.14rem);
+  text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.hero p.lead b{color:var(--cream)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;
+  font-weight:800;font-size:.96rem;text-decoration:none;transition:all .4s var(--ease);cursor:pointer;border:none}
+.btn-gold{background:linear-gradient(135deg,var(--honey),var(--caramel) 60%,var(--ember));background-size:160% auto;
+  color:#2A1708;box-shadow:0 10px 34px rgba(232,151,58,.45);position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);animation:shine 3.6s var(--ease) infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:160%}}
+.btn-gold:hover{background-position:90% center;transform:translateY(-3px);box-shadow:0 16px 44px rgba(232,151,58,.6)}
+.btn-glass{background:rgba(22,14,9,.45);border:1px solid var(--glass-line);color:var(--cream);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-glass:hover{background:rgba(255,232,200,.12);transform:translateY(-3px)}
+.scroll-hint{margin-top:34px;color:var(--muted);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;opacity:.75;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.hint-3d{position:absolute;top:16svh;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,236,205,.4);white-space:nowrap}
+
+/* Kontent fonli qoplama — hero'dan keyin sahnani qoraytiradi */
+.content-bg{background:linear-gradient(180deg,transparent,rgba(18,12,8,.92) 140px,rgba(18,12,8,.96));
+  border-top:1px solid var(--glass-line);margin-top:-1px}
+
+/* TICKER */
+.ticker{overflow:hidden;border-bottom:1px solid var(--glass-line);padding:16px 0;white-space:nowrap;background:rgba(255,232,200,.025)}
+.ticker-track{display:inline-block;animation:tick 30s linear infinite}
+.ticker span{font-family:'Prata',serif;font-size:1.02rem;color:var(--muted);margin:0 28px}
+.ticker em{font-style:normal;color:var(--caramel)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:92px 22px;max-width:1100px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head .tag{font-size:.74rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--caramel)}
+.sec-head h2{font-family:'Prata',serif;font-weight:400;font-size:clamp(1.9rem,5vw,3rem);margin-top:12px}
+
+/* STATISTIKA */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:1100px;margin:0 auto;padding:64px 22px 0}
+.stat{text-align:center;padding:26px 14px;border-radius:var(--r-md);background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat .val{font-family:'Prata',serif;font-size:clamp(1.8rem,5vw,2.6rem);
+  background:linear-gradient(180deg,var(--honey),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:.78rem;color:var(--muted);margin-top:6px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+
+/* FILTR + VITRINA */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+.filter-btn{padding:10px 22px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);
+  color:var(--muted);font-family:'Manrope';font-weight:700;font-size:.85rem;cursor:pointer;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:all .35s var(--ease)}
+.filter-btn:hover{color:var(--cream);transform:translateY(-2px)}
+.filter-btn.active{background:linear-gradient(135deg,var(--honey),var(--caramel));color:#2A1708;border-color:transparent;
+  box-shadow:0 6px 20px rgba(232,151,58,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px;perspective:1200px}
+.card{position:relative;border-radius:var(--r-lg);padding:30px 24px 26px;
+  background:linear-gradient(160deg,rgba(255,232,200,.09),rgba(255,232,200,.03) 55%);
+  border:1px solid var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:transform .5s var(--ease),box-shadow .5s,border-color .5s,opacity .45s;overflow:hidden;
+  transform-style:preserve-3d;will-change:transform}
+.card.hide{opacity:0;transform:scale(.92);pointer-events:none;position:absolute;visibility:hidden}
+.card::before{content:"";position:absolute;top:-60%;left:-30%;width:80%;height:160%;
+  background:linear-gradient(105deg,transparent,rgba(255,244,220,.10),transparent);
+  transform:skewX(-18deg) translateX(-160%);transition:transform 1s var(--ease)}
+.card:hover{border-color:rgba(246,196,94,.45);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card:hover::before{transform:skewX(-18deg) translateX(320%)}
+.badge{position:absolute;top:16px;right:16px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--ember),var(--caramel));color:var(--cream)}
+.badge.new{background:linear-gradient(135deg,#2E8B57,#56C28A)}
+.plate{width:94px;height:94px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;transform:translateZ(34px);
+  background:radial-gradient(circle at 32% 28%,rgba(255,236,205,.22),rgba(232,151,58,.12) 55%,rgba(196,78,44,.10));
+  border:1px solid var(--glass-line);box-shadow:inset 0 2px 12px rgba(255,236,205,.12),0 12px 26px rgba(0,0,0,.35);
+  transition:transform .5s var(--ease)}
+.card:hover .plate{transform:translateZ(34px) scale(1.08) rotate(-4deg)}
+.card h3{font-family:'Prata',serif;font-weight:400;font-size:1.26rem;text-align:center}
+.card p{font-size:.87rem;color:var(--muted);text-align:center;margin-top:8px;min-height:2.6em}
+.price{display:block;text-align:center;margin-top:14px;font-weight:800;font-size:1.04rem;
+  background:linear-gradient(90deg,var(--honey),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .order{display:flex;justify-content:center;margin-top:14px}
+.card .order a{font-size:.8rem;font-weight:800;color:var(--honey);text-decoration:none;
+  padding:9px 20px;border-radius:999px;border:1px solid rgba(246,196,94,.35);transition:all .35s var(--ease)}
+.card .order a:hover{background:linear-gradient(135deg,var(--honey),var(--caramel));color:#2A1708;border-color:transparent}
+
+/* QADAMLAR */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.step{position:relative;border-radius:var(--r-md);padding:30px 26px;background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .45s var(--ease),border-color .45s;overflow:hidden}
+.step:hover{transform:translateY(-6px);border-color:rgba(246,196,94,.4)}
+.step::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--honey),var(--ember));transition:width .8s var(--ease)}
+.step:hover::after{width:100%}
+.step .num{font-family:'Prata',serif;font-size:2.3rem;background:linear-gradient(180deg,var(--honey),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:12px 0 8px;font-size:1.06rem;font-weight:800}
+.step p{font-size:.89rem;color:var(--muted)}
+
+/* FIKRLAR */
+.reviews{position:relative;max-width:680px;margin:0 auto;min-height:230px}
+.review{position:absolute;inset:0;border-radius:var(--r-lg);padding:36px 30px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,232,200,.09),rgba(255,232,200,.03));
+  border:1px solid var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;transform:translateY(18px) scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.review.active{opacity:1;transform:none;pointer-events:auto}
+.review .stars{color:var(--honey);letter-spacing:4px}
+.review blockquote{font-family:'Prata',serif;font-size:clamp(1rem,2.6vw,1.22rem);margin:16px 0 18px}
+.review .who{font-size:.82rem;font-weight:800;color:var(--caramel);letter-spacing:.08em;text-transform:uppercase}
+.dots{display:flex;gap:9px;justify-content:center;margin-top:24px}
+.dots button{width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,232,200,.22);transition:all .4s var(--ease)}
+.dots button.on{background:var(--honey);transform:scale(1.35);box-shadow:0 0 10px rgba(246,196,94,.6)}
+
+/* FAQ */
+.faq{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{border-radius:var(--r-md);border:1px solid var(--glass-line);background:var(--glass);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;transition:border-color .4s}
+.faq-item[open]{border-color:rgba(246,196,94,.4)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;font-weight:800;font-size:.96rem;gap:14px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-family:'Prata',serif;font-size:1.5rem;color:var(--caramel);transition:transform .4s var(--ease);flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item .a{padding:0 24px 20px;color:var(--muted);font-size:.9rem}
+
+/* CTA + FOOTER */
+.final-cta{text-align:center}
+.glass-panel{border-radius:var(--r-lg);padding:clamp(40px,7vw,72px) 26px;
+  background:linear-gradient(150deg,rgba(255,232,200,.10),rgba(255,232,200,.03));
+  border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.glass-panel::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:75%;
+  background:radial-gradient(ellipse at center,rgba(246,196,94,.22),transparent 65%);pointer-events:none}
+.final-cta h2{font-family:'Prata',serif;font-weight:400;font-size:clamp(1.9rem,5.4vw,3rem);margin-bottom:14px}
+.final-cta p{color:var(--muted);margin-bottom:30px}
+footer{border-top:1px solid var(--glass-line);padding:32px 22px 110px;text-align:center;color:var(--muted);font-size:.84rem}
+footer a{color:var(--caramel);text-decoration:none;font-weight:700}
+
+#fab{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem;color:#2A1708;
+  background:linear-gradient(135deg,var(--honey),var(--caramel));box-shadow:0 10px 30px rgba(232,151,58,.5);
+  transform:translateY(120px);transition:transform .6s var(--ease)}
+#fab.show{transform:none}
+#fab .ring{position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(246,196,94,.5);animation:ring 2.2s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.18);opacity:0}}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}#loader{display:none}#fab{transform:none}
+}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--honey);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">Dilux Bakery</div>
+  <div class="loader-bar"><i></i></div>
+  <div class="loader-sub">Tandir yoqilmoqda…</div>
+</div>
+
+<div id="progress"></div>
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+
+<nav id="nav">
+  <a class="logo" href="#"><span class="dot"></span>Dilux Bakery</a>
+  <div class="nav-links">
+    <a href="#vitrina">Vitrina</a>
+    <a href="#buyurtma">Buyurtma</a>
+    <a href="#fikrlar">Fikrlar</a>
+    <a class="nav-cta" href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma berish</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <span class="hint-3d">✦ Barmoq / sichqoncha bilan zarrachalarni harakatlantiring ✦</span>
+  <span class="eyebrow reveal">Namangan · Oilaviy nonvoyxona</span>
+  <p class="lead reveal">Har tong tandirdan chiqqan iliqlik. <b>Yangi tort va shirinliklar</b> — Telegram orqali buyurtma bering, eshigingizgacha yetkazamiz.</p>
+  <div class="hero-actions reveal">
+    <a class="btn btn-gold" href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">🛒 Telegram'da buyurtma</a>
+    <a class="btn btn-glass" href="#vitrina">Vitrinani ko'rish</a>
+  </div>
+  <span class="scroll-hint reveal">Pastga suring</span>
+</header>
+
+<div class="content-bg">
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>Medovik <em>✦</em></span><span>Napoleon <em>✦</em></span><span>Shokoladli tort <em>✦</em></span><span>Cheesecake <em>✦</em></span><span>Eklerlar <em>✦</em></span><span>Kruassan <em>✦</em></span><span>Buyurtmaga tortlar <em>✦</em></span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat reveal"><div class="val"><span class="count" data-to="5">0</span>+</div><div class="lbl">Yillik tajriba</div></div>
+  <div class="stat reveal"><div class="val"><span class="count" data-to="1200">0</span>+</div><div class="lbl">Buyurtmalar</div></div>
+  <div class="stat reveal"><div class="val"><span class="count" data-to="30">0</span>+</div><div class="lbl">Turdagi shirinlik</div></div>
+  <div class="stat reveal"><div class="val">4.9<span style="font-size:.55em">★</span></div><div class="lbl">Mijozlar bahosi</div></div>
+</div>
+
+<section id="vitrina">
+  <div class="sec-head reveal"><span class="tag">Vitrina</span><h2>Bugun pishirilganlar</h2></div>
+  <div class="filters reveal">
+    <button class="filter-btn active" data-f="all">Barchasi</button>
+    <button class="filter-btn" data-f="tort">Tortlar</button>
+    <button class="filter-btn" data-f="pishiriq">Pishiriqlar</button>
+    <button class="filter-btn" data-f="desert">Desertlar</button>
+  </div>
+  <div class="grid" id="grid">
+    <article class="card reveal tilt" data-cat="tort"><span class="badge">Xit</span><div class="plate">🍰</div><h3>Medovik</h3><p>Asalli qatlamlar, nozik smetana kremi</p><span class="price">120 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate">🎂</div><h3>Shokoladli tort</h3><p>Belgiya shokoladi, ganash bilan</p><span class="price">150 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate">🍮</div><h3>Napoleon</h3><p>Ming qatlamli xamir, klassik krem</p><span class="price">110 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="desert"><span class="badge new">Yangi</span><div class="plate">🧀</div><h3>Cheesecake</h3><p>New York uslubida, rezavorlar bilan</p><span class="price">95 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate">🥐</div><h3>Kruassan</h3><p>Sariyog'li, ertalab yangi pishirilgan</p><span class="price">15 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="desert"><div class="plate">🍫</div><h3>Ekler</h3><p>Zavarnoy krem, shokolad glazur</p><span class="price">12 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate">🥖</div><h3>Bagetlar</h3><p>Qarsildoq po'stloq, yumshoq ichi</p><span class="price">10 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="desert"><span class="badge new">Yangi</span><div class="plate">🍓</div><h3>Tiramisu</h3><p>Maskarpone, espresso, kakao</p><span class="price">85 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+  </div>
+</section>
+
+<section id="buyurtma">
+  <div class="sec-head reveal"><span class="tag">3 oddiy qadam</span><h2>Qanday buyurtma beriladi?</h2></div>
+  <div class="steps">
+    <div class="step reveal"><span class="num">01</span><h3>Botda tanlang</h3><p>@dilux_bakery_bot'ga kiring, vitrinadan yoqqan shirinlikni savatga qo'shing.</p></div>
+    <div class="step reveal"><span class="num">02</span><h3>To'lov va manzil</h3><p>To'lov chekini yuboring va yetkazib berish manzilini (lokatsiya) jo'nating.</p></div>
+    <div class="step reveal"><span class="num">03</span><h3>Kuryer yetkazadi</h3><p>Buyurtma tasdiqlangach, kuryerimiz uni iliq holida eshigingizgacha olib boradi.</p></div>
+  </div>
+</section>
+
+<section id="fikrlar">
+  <div class="sec-head reveal"><span class="tag">Mijozlar</span><h2>Bizga ishonganlar</h2></div>
+  <div class="reviews reveal" id="reviews">
+    <div class="review active"><div class="stars">★★★★★</div><blockquote>"To'yimizga 3 qavatli tort buyurgan edik. Mehmonlar haligacha eslab yurishadi!"</blockquote><div class="who">Dilnoza · Namangan</div></div>
+    <div class="review"><div class="stars">★★★★★</div><blockquote>"Bot orqali buyurtma berish juda qulay ekan. 40 daqiqada yetkazib berishdi."</blockquote><div class="who">Jasur · Namangan</div></div>
+    <div class="review"><div class="stars">★★★★★</div><blockquote>"Medovik xuddi buvim pishirgandek. Endi doimiy mijozman."</blockquote><div class="who">Madina · Chortoq</div></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section id="savollar">
+  <div class="sec-head reveal"><span class="tag">FAQ</span><h2>Ko'p so'raladigan savollar</h2></div>
+  <div class="faq reveal">
+    <details class="faq-item"><summary>Yetkazib berish qancha vaqt oladi?</summary><div class="a">Namangan shahri ichida odatda 40–60 daqiqa. Buyurtmaga tortlar kelishilgan kun va soatda yetkaziladi.</div></details>
+    <details class="faq-item"><summary>Buyurtmaga tort necha kun oldin so'raladi?</summary><div class="a">Maxsus dizayndagi tortlar uchun 1–2 kun oldin buyurtma bering. Vitrinadagi mahsulotlar shu kunning o'zida yetkaziladi.</div></details>
+    <details class="faq-item"><summary>To'lov qanday amalga oshiriladi?</summary><div class="a">Karta orqali to'laysiz va chekni botga yuborasiz. Admin tasdiqlagach, buyurtma kuryerga topshiriladi.</div></details>
+    <details class="faq-item"><summary>Tort dizaynini o'zim tanlasam bo'ladimi?</summary><div class="a">Albatta! Botga xohlagan dizayningiz rasmini yuboring — qo'limizdan kelsa, aynan shunday tayyorlab beramiz.</div></details>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="glass-panel reveal">
+    <h2>Bayramingizga tort kerakmi?</h2>
+    <p>Buyurtmaga tortlar 1–2 kun oldin qabul qilinadi. Hoziroq yozing!</p>
+    <a class="btn btn-gold" href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">✈️ @dilux_bakery_bot'ga o'tish</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Dilux Bakery · Namangan</p>
+  <p style="margin-top:8px">Telegram: <a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">@dilux_bakery_bot</a></p>
+</footer>
+
+</div><!-- /content-bg -->
+</main>
+
+<a id="fab" href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener"><span class="ring"></span>✈️ Buyurtma</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile=Math.min(innerWidth,innerHeight)<640;
+
+/* ================= THREE.JS 3D SAHNA ================= */
+(function(){
+  try{
+  if(typeof THREE==='undefined')throw new Error('Three.js yuklanmadi');
+  const canvas=document.getElementById('scene');
+  let renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  }catch(e){canvas.style.display='none';return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight);
+
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x120C08);
+  scene.fog=new THREE.FogExp2(0x120C08,0.028);
+
+  const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
+  camera.position.set(0,0,30);
+
+  /* Yorug'lik — tandir nuri */
+  scene.add(new THREE.AmbientLight(0x3A2415,1.4));
+  const warm=new THREE.PointLight(0xF6C45E,2.2,90);warm.position.set(12,10,18);scene.add(warm);
+  const ember=new THREE.PointLight(0xC44E2C,1.8,80);ember.position.set(-14,-8,12);scene.add(ember);
+  const back=new THREE.PointLight(0xE8973A,1.2,70);back.position.set(0,14,-14);scene.add(back);
+
+  /* ---------- 1. "DILUX" matnini zarrachalardan yig'ish ---------- */
+  function sampleText(){
+    const c=document.createElement('canvas');
+    const W=900,H=260;c.width=W;c.height=H;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#fff';
+    ctx.font='700 190px Manrope, Arial, sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('DILUX',W/2,H/2);
+    const data=ctx.getImageData(0,0,W,H).data;
+    const pts=[];
+    const step=isMobile?5:3;
+    for(let y=0;y<H;y+=step){
+      for(let x=0;x<W;x+=step){
+        if(data[(y*W+x)*4+3]>128){
+          pts.push(((x/W)-.5)*26, (.5-(y/H))*7.5, (Math.random()-.5)*1.2);
+        }
+      }
+    }
+    return new Float32Array(pts);
+  }
+  const targets=sampleText();
+  const N=targets.length/3;
+  const positions=new Float32Array(N*3);
+  const seeds=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    positions[i*3]=(Math.random()-.5)*90;
+    positions[i*3+1]=(Math.random()-.5)*60;
+    positions[i*3+2]=(Math.random()-.5)*60-10;
+    seeds[i*3]=Math.random()*Math.PI*2;
+    seeds[i*3+1]=Math.random()*Math.PI*2;
+    seeds[i*3+2]=.5+Math.random();
+  }
+  const pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+
+  /* Yumshoq nuqta teksturasi */
+  function dotTexture(){
+    const c=document.createElement('canvas');c.width=c.height=64;
+    const ctx=c.getContext('2d');
+    const g=ctx.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,236,200,1)');
+    g.addColorStop(.35,'rgba(246,196,94,.9)');
+    g.addColorStop(1,'rgba(246,196,94,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);
+  }
+  const pMat=new THREE.PointsMaterial({
+    size:isMobile?.34:.26,map:dotTexture(),transparent:true,
+    depthWrite:false,blending:THREE.AdditiveBlending,color:0xF6C45E
+  });
+  const particles=new THREE.Points(pGeo,pMat);
+  particles.position.y=3.4;
+  scene.add(particles);
+
+  /* ---------- 2. Suzuvchi 3D "donut"lar ---------- */
+  const sweets=new THREE.Group();
+  const caramelMat=new THREE.MeshStandardMaterial({color:0xC97A2E,metalness:.35,roughness:.32});
+  const chocoMat=new THREE.MeshStandardMaterial({color:0x6B3A1E,metalness:.3,roughness:.4});
+  const creamMat=new THREE.MeshStandardMaterial({color:0xF3DCAE,metalness:.15,roughness:.55});
+  const defs=[
+    {g:new THREE.TorusGeometry(2.4,1.05,32,72),m:caramelMat,p:[-14,2,-6],s:1},
+    {g:new THREE.TorusGeometry(1.9,.85,32,72),m:chocoMat,p:[15,-3,-10],s:1},
+    {g:new THREE.TorusGeometry(1.5,.7,32,72),m:creamMat,p:[-10,-7,-14],s:1},
+    {g:new THREE.TorusKnotGeometry(1.5,.5,128,24),m:caramelMat,p:[11,7,-16],s:.9},
+    {g:new THREE.SphereGeometry(1.3,40,40),m:creamMat,p:[0,-9,-8],s:1},
+    {g:new THREE.TorusGeometry(1.2,.55,32,72),m:chocoMat,p:[6,10,-20],s:1},
+  ];
+  /* Donutlarga "glazur" sepmalar — mayda silindrlar bilan */
+  defs.forEach(d=>{
+    const mesh=new THREE.Mesh(d.g,d.m);
+    mesh.position.set(...d.p);mesh.scale.setScalar(d.s);
+    mesh.userData={rx:(Math.random()-.5)*.008,ry:(Math.random()-.5)*.01,fy:Math.random()*Math.PI*2,fs:.4+Math.random()*.5,baseY:d.p[1]};
+    if(d.g.type==='TorusGeometry'){
+      const colors=[0xF6C45E,0xC44E2C,0xFFF4E4,0x56C28A];
+      for(let i=0;i<14;i++){
+        const sp=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.3,6),
+          new THREE.MeshStandardMaterial({color:colors[i%4],roughness:.5}));
+        const a=Math.random()*Math.PI*2;
+        const R=d.g.parameters.radius, r=d.g.parameters.tube;
+        sp.position.set(Math.cos(a)*R,Math.sin(a)*R,r*.85);
+        sp.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+        mesh.add(sp);
+      }
+    }
+    sweets.add(mesh);
+  });
+  scene.add(sweets);
+
+  /* ---------- 3. Chuqurlikdagi un-changi ---------- */
+  const dustN=isMobile?250:600;
+  const dPos=new Float32Array(dustN*3);
+  for(let i=0;i<dustN;i++){
+    dPos[i*3]=(Math.random()-.5)*100;
+    dPos[i*3+1]=(Math.random()-.5)*60;
+    dPos[i*3+2]=(Math.random()-.5)*70-5;
+  }
+  const dGeo=new THREE.BufferGeometry();
+  dGeo.setAttribute('position',new THREE.BufferAttribute(dPos,3));
+  const dust=new THREE.Points(dGeo,new THREE.PointsMaterial({
+    size:.14,map:dotTexture(),transparent:true,depthWrite:false,
+    blending:THREE.AdditiveBlending,color:0xE8973A,opacity:.55}));
+  scene.add(dust);
+
+  /* ---------- Interaktivlik ---------- */
+  const pointer={x:0,y:0,wx:0,wy:0,active:false};
+  function setPointer(cx,cy){
+    pointer.x=(cx/innerWidth)*2-1;
+    pointer.y=-(cy/innerHeight)*2+1;
+    /* zarrachalar tekisligidagi (z=0) jahon koordinatasi */
+    const v=new THREE.Vector3(pointer.x,pointer.y,.5).unproject(camera);
+    const dir=v.sub(camera.position).normalize();
+    const t=-camera.position.z/dir.z;
+    pointer.wx=camera.position.x+dir.x*t;
+    pointer.wy=camera.position.y+dir.y*t-particles.position.y;
+    pointer.active=true;
+  }
+  addEventListener('pointermove',e=>setPointer(e.clientX,e.clientY),{passive:true});
+  addEventListener('touchmove',e=>{if(e.touches[0])setPointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  addEventListener('pointerleave',()=>pointer.active=false);
+
+  let scrollY=0;
+  addEventListener('scroll',()=>{scrollY=window.scrollY},{passive:true});
+
+  addEventListener('resize',()=>{
+    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight);
+  });
+
+  /* ---------- Animatsiya halqasi ---------- */
+  const pos=pGeo.attributes.position.array;
+  const clock=new THREE.Clock();
+  let assembled=0; /* 0 → 1: tarqoqdan matnga yig'ilish */
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    const dt=Math.min(clock.getDelta()+.016,.05);
+
+    if(!reduced){
+      assembled=Math.min(assembled+dt*.35,1);
+      const ease=1-Math.pow(1-assembled,3);
+
+      for(let i=0;i<N;i++){
+        const ix=i*3;
+        /* maqsadga intilish */
+        let tx=targets[ix]   + Math.sin(t*seeds[ix+2]+seeds[ix])*.07;
+        let ty=targets[ix+1] + Math.cos(t*seeds[ix+2]+seeds[ix+1])*.07;
+        let tz=targets[ix+2];
+        /* kursor itarishi */
+        if(pointer.active && assembled>.6){
+          const dx=pos[ix]-pointer.wx, dy=pos[ix+1]-pointer.wy;
+          const d2=dx*dx+dy*dy;
+          if(d2<16){
+            const f=(16-d2)/16*2.4;
+            const d=Math.sqrt(d2)||.001;
+            tx+= dx/d*f; ty+= dy/d*f; tz+=f*.6;
+          }
+        }
+        pos[ix]  += (tx-pos[ix])  * (.018+.07*ease);
+        pos[ix+1]+= (ty-pos[ix+1])* (.018+.07*ease);
+        pos[ix+2]+= (tz-pos[ix+2])* (.018+.07*ease);
+      }
+      pGeo.attributes.position.needsUpdate=true;
+
+      /* donutlar */
+      sweets.children.forEach(m=>{
+        m.rotation.x+=m.userData.rx; m.rotation.y+=m.userData.ry;
+        m.position.y=m.userData.baseY+Math.sin(t*m.userData.fs+m.userData.fy)*.8;
+      });
+      sweets.rotation.y=Math.sin(t*.05)*.15 + pointer.x*.06;
+
+      /* un-changi sekin oqimi */
+      dust.rotation.y=t*.012;
+
+      /* kamera: parallax + scroll bilan chuqurlikka */
+      camera.position.x+=((pointer.x*2.4)-camera.position.x)*.04;
+      camera.position.y+=((pointer.y*1.4 - scrollY*.004)-camera.position.y)*.04;
+      camera.position.z=30 - Math.min(scrollY*.006,5);
+      camera.lookAt(0,1.5,0);
+
+      /* yorug'lik pulsatsiyasi */
+      warm.intensity=2.2+Math.sin(t*1.4)*.35;
+      ember.intensity=1.8+Math.sin(t*1.1+2)*.3;
+    }
+    renderer.render(scene,camera);
+  }
+  animate();
+  }catch(err){
+    /* 3D ishlamasa — chiroyli CSS gradient fonga qaytamiz */
+    console.warn('3D sahna o\'chirildi:',err);
+    const c=document.getElementById('scene');if(c)c.style.display='none';
+    document.body.style.background=
+      'radial-gradient(1100px 700px at 80% -10%, rgba(232,151,58,.22), transparent 60%),'+
+      'radial-gradient(800px 600px at -10% 45%, rgba(196,78,44,.16), transparent 60%),'+
+      'linear-gradient(180deg,#120C08,#241710 60%,#120C08)';
+    const hint=document.querySelector('.hint-3d');if(hint)hint.style.display='none';
+  }
+})();
+
+/* ================= UI ================= */
+/* Failsafe: nima bo'lishidan qat'i nazar preloader 2.5s da yo'qoladi */
+setTimeout(()=>document.getElementById('loader').classList.add('done'), reduced?0:2500);
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('done'), reduced?0:1900);
+});
+
+const tk=document.getElementById('ticker');tk.innerHTML+=tk.innerHTML;
+
+const progress=document.getElementById('progress'),nav=document.getElementById('nav'),fab=document.getElementById('fab');
+let lastY=0;
+addEventListener('scroll',()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(y/h*100)+'%';
+  if(y>140&&y>lastY)nav.classList.add('hidden');else nav.classList.remove('hidden');
+  fab.classList.toggle('show',y>innerHeight*.6);
+  lastY=y;
+},{passive:true});
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el);});
+
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,to=+el.dataset.to,dur=1400,t0=performance.now();
+    const tick=now=>{const p=Math.min((now-t0)/dur,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('uz');if(p<1)requestAnimationFrame(tick)};
+    reduced?el.textContent=to.toLocaleString('uz'):requestAnimationFrame(tick);
+    cio.unobserve(el);
+  });
+},{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+const cards=[...document.querySelectorAll('.card')];
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelector('.filter-btn.active').classList.remove('active');
+    b.classList.add('active');
+    const f=b.dataset.f;
+    cards.forEach(c=>{
+      const show=f==='all'||c.dataset.cat===f;
+      if(show){c.classList.remove('hide');c.classList.add('in');}else c.classList.add('hide');
+    });
+  });
+});
+
+if(!reduced&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`rotateY(${x*10}deg) rotateX(${y*-10}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave',()=>card.style.transform='');
+  });
+}
+
+const reviews=[...document.querySelectorAll('.review')],dotsBox=document.getElementById('dots');
+let cur=0,timer;
+reviews.forEach((_,i)=>{
+  const d=document.createElement('button');d.setAttribute('aria-label','Fikr '+(i+1));
+  if(i===0)d.classList.add('on');
+  d.addEventListener('click',()=>{go(i);restart();});
+  dotsBox.appendChild(d);
+});
+const dots=[...dotsBox.children];
+function go(i){reviews[cur].classList.remove('active');dots[cur].classList.remove('on');cur=i;reviews[cur].classList.add('active');dots[cur].classList.add('on');}
+function restart(){clearInterval(timer);if(!reduced)timer=setInterval(()=>go((cur+1)%reviews.length),5000);}
+restart();
+</script>
+</body>
+</html>
