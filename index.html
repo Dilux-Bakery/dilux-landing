@@ -142,12 +142,14 @@ section{padding:92px 22px;max-width:1100px;margin:0 auto}
 .badge{position:absolute;top:16px;right:16px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
   padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--ember),var(--caramel));color:var(--cream)}
 .badge.new{background:linear-gradient(135deg,#2E8B57,#56C28A)}
-.plate{width:94px;height:94px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
+.plate{width:130px;height:130px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   font-size:2.5rem;transform:translateZ(34px);
   background:radial-gradient(circle at 32% 28%,rgba(255,236,205,.22),rgba(232,151,58,.12) 55%,rgba(196,78,44,.10));
   border:1px solid var(--glass-line);box-shadow:inset 0 2px 12px rgba(255,236,205,.12),0 12px 26px rgba(0,0,0,.35);
   transition:transform .5s var(--ease)}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .card:hover .plate{transform:translateZ(34px) scale(1.08) rotate(-4deg)}
+.card:hover .plate img{filter:brightness(1.05)}
 .card h3{font-family:'Prata',serif;font-weight:400;font-size:1.26rem;text-align:center}
 .card p{font-size:.87rem;color:var(--muted);text-align:center;margin-top:8px;min-height:2.6em}
 .price{display:block;text-align:center;margin-top:14px;font-weight:800;font-size:1.04rem;
@@ -262,7 +264,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="ticker">
-    <span>Medovik <em>✦</em></span><span>Napoleon <em>✦</em></span><span>Shokoladli tort <em>✦</em></span><span>Cheesecake <em>✦</em></span><span>Eklerlar <em>✦</em></span><span>Kruassan <em>✦</em></span><span>Buyurtmaga tortlar <em>✦</em></span>
+    <span>Nejniy <em>✦</em></span><span>Napaleon <em>✦</em></span><span>Praga <em>✦</em></span><span>Paxlava <em>✦</em></span><span>San-Sebastian chizkeyk <em>✦</em></span><span>Limonchello <em>✦</em></span><span>Bento tort <em>✦</em></span><span>Buyurtmaga tortlar <em>✦</em></span>
   </div>
 </div>
 
@@ -282,14 +284,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <button class="filter-btn" data-f="desert">Desertlar</button>
   </div>
   <div class="grid" id="grid">
-    <article class="card reveal tilt" data-cat="tort"><span class="badge">Xit</span><div class="plate">🍰</div><h3>Medovik</h3><p>Asalli qatlamlar, nozik smetana kremi</p><span class="price">120 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="tort"><div class="plate">🎂</div><h3>Shokoladli tort</h3><p>Belgiya shokoladi, ganash bilan</p><span class="price">150 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="tort"><div class="plate">🍮</div><h3>Napoleon</h3><p>Ming qatlamli xamir, klassik krem</p><span class="price">110 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="desert"><span class="badge new">Yangi</span><div class="plate">🧀</div><h3>Cheesecake</h3><p>New York uslubida, rezavorlar bilan</p><span class="price">95 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate">🥐</div><h3>Kruassan</h3><p>Sariyog'li, ertalab yangi pishirilgan</p><span class="price">15 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="desert"><div class="plate">🍫</div><h3>Ekler</h3><p>Zavarnoy krem, shokolad glazur</p><span class="price">12 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate">🥖</div><h3>Bagetlar</h3><p>Qarsildoq po'stloq, yumshoq ichi</p><span class="price">10 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
-    <article class="card reveal tilt" data-cat="desert"><span class="badge new">Yangi</span><div class="plate">🍓</div><h3>Tiramisu</h3><p>Maskarpone, espresso, kakao</p><span class="price">85 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><span class="badge">Xit</span><div class="plate"><img src="images/medovik.jpg" alt="Nejniy tort" loading="lazy"></div><h3>Nejniy</h3><p>Nozik qatlamli, yengil kremli tort</p><span class="price">200 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate"><img src="images/napoleon.jpg" alt="Napoleon tort" loading="lazy"></div><h3>Napaleon</h3><p>Ming qatlamli xamir, klassik krem</p><span class="price">180 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate"><img src="images/tvorog.jpg" alt="Tvorojniy tort" loading="lazy"></div><h3>Tvorojniy</h3><p>Tvorogli, nordon-shirin nafis ta'm</p><span class="price">180 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate"><img src="images/chocolate.jpg" alt="Afg'oncha tort" loading="lazy"></div><h3>Afg'oncha</h3><p>Quyuq, to'yimli afg'oncha tort</p><span class="price">180 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><span class="badge new">Yangi</span><div class="plate"><img src="images/lemon.jpg" alt="Limonchello tort" loading="lazy"></div><h3>Limonchello</h3><p>Limonli, mayin va xushbo'y</p><span class="price">200 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate"><img src="images/praga.jpg" alt="Praga tort" loading="lazy"></div><h3>Praga</h3><p>Shokoladli klassik Praga torti</p><span class="price">150 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><div class="plate"><img src="images/mousse.jpg" alt="Sparta tort" loading="lazy"></div><h3>Sparta</h3><p>Shokoladli qatlamlar, nozik krem</p><span class="price">150 000 so'm / kg</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="tort"><span class="badge new">Yangi</span><div class="plate"><img src="images/bento.jpg" alt="Bento tort" loading="lazy"></div><h3>Bento tort</h3><p>Kichik shaxsiy tort, qutisi bilan</p><span class="price">100 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="desert"><div class="plate"><img src="images/cheesecake.jpg" alt="San-Sebastian chizkeyk" loading="lazy"></div><h3>San-Sebastian chizkeyk</h3><p>Bask uslubidagi kuydirma chizkeyk</p><span class="price">bo'lagi 30 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="desert"><div class="plate"><img src="images/banana.jpg" alt="Bananli shirinlik" loading="lazy"></div><h3>Bananli shirinlik</h3><p>Bananli, yumshoq va to'yimli</p><span class="price">65 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate"><img src="images/paxlava.jpg" alt="Paxlava" loading="lazy"></div><h3>Paxlava</h3><p>Asalli, yong'oqli sharqona paxlava</p><span class="price">kilosi 80 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate"><img src="images/rogalik.jpg" alt="Rogaliki" loading="lazy"></div><h3>Rogaliki</h3><p>Murabbo to'ldirilgan yumshoq rogalik</p><span class="price">55 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate"><img src="images/tartlet.jpg" alt="Tartaletka" loading="lazy"></div><h3>Tartaletka</h3><p>Mevali mayda tartaletka</p><span class="price">donasi 4 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
+    <article class="card reveal tilt" data-cat="pishiriq"><div class="plate"><img src="images/muraveinik.jpg" alt="Muraveinik" loading="lazy"></div><h3>Muraveinik</h3><p>An'anaviy "chumolitepa" shirinligi</p><span class="price">donasi 4 000 so'm</span><div class="order"><a href="https://t.me/dilux_bakery_bot" target="_blank" rel="noopener">Buyurtma →</a></div></article>
   </div>
 </section>
 
